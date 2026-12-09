@@ -1,0 +1,9 @@
+{
+  "name": "MyFarm",
+  "short_name": "MyFarm",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#2f6b3a",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function myFamily() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.familyId;
+    }
+    function inMyFamily() {
+      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+    }
+    match /families/{code} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.createdBy == request.auth.uid;
+    }
+    match /{coll}/{id} {
+      allow read: if inMyFamily() && resource.data.familyId == myFamily();
+      allow create: if inMyFamily() && request.resource.data.familyId == myFamily();
+      allow update, delete: if inMyFamily() && resource.data.familyId == myFamily();
+    }
+  }
+}
